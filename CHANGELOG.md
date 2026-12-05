@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.5a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/tree/0.1.5a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/compare/0.1.4a1...0.1.5a1)
+
+**Merged pull requests:**
+
+- fix\(ci\): set test\_path so the build test actually runs the unit tests [\#38](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/pull/38) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.4a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/tree/0.1.4a1) (2026-10-01)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/compare/0.1.3a3...0.1.4a1)
