@@ -1,0 +1,24 @@
+name: Build Tests
+
+on:
+  pull_request:
+    branches: [dev, master, main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: OpenVoiceOS/gh-automations/.github/workflows/build-tests.yml@dev
+    secrets: inherit
+    with:
+      python_versions: '["3.10", "3.11", "3.12", "3.13", "3.14"]'
+      # SAM is built from source (vidarh/SAM) at runtime via `make`; its default
+      # Makefile links against SDL 1.2 (`sdl-config`), provided by libsdl1.2-dev.
+      system_deps: 'build-essential git libsdl1.2-dev'
+      # Without test_path the reusable workflow skips its Run Tests step
+      # entirely (it is gated on `inputs.test_path != ''`) and still reports
+      # success, so this job built and installed the wheel and ran no test.
+      test_path: 'test'
+      # test/end2end is the intelligibility round-trip, which needs ovoscope and
+      # an STT model. The TTS Intelligibility workflow already runs exactly that
+      # file with its own model cache, so it stays out of here.
+      pytest_args: '--ignore=test/end2end'
