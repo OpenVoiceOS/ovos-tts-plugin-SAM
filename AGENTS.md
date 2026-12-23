@@ -1,37 +1,68 @@
-# AGENTS.md — ovos-tts-plugin-SAM
+# AGENTS.md
 
-OVOS TTS plugin wrapping S.A.M (Software Automatic Mouth), a tiny C speech synthesizer (C64-era, reverse-engineered from https://github.com/vidarh/SAM). English-only, fully offline, retro robotic voice presets.
+This repository is an OpenVoiceOS TTS plugin. It runs the `sam` program of [vidarh/SAM](https://github.com/vidarh/SAM) to speak English with S.A.M. voice presets.
+
+## Map
+
+| Path | Content |
+| :--- | :--- |
+| `ovos_tts_plugin_SAM/__init__.py` | `is_english`, `SAMTTS`, `SAMTTSValidator`, `SAMTTSPluginConfig`. |
+| `ovos_tts_plugin_SAM/version.py` | The version. The release workflows write it. |
+| `pyproject.toml` | Metadata, dependencies, the `opm.tts` and `opm.tts.config` entry points. |
+| `Dockerfile`, `docker-compose.yml` | `ovos-tts-server` with this plugin on port 9666. |
+| `test/` | Unit tests. `test/end2end/` holds the intelligibility test. |
+| `docs/` | User pages and `check_examples.py`. |
+| `.github/workflows/` | CI, mostly reusable workflows of `OpenVoiceOS/gh-automations`. |
 
 ## Setup
+
 ```bash
-pip install .
+uv venv
+uv pip install --python .venv/bin/python --prerelease=allow -e '.[test]'
 ```
-At runtime the plugin needs a `sam` binary. If absent, `SAMTTS.compile_and_install_software()` git-clones vidarh/SAM into `/tmp/SAM`, runs `make`, and copies the binary to `~/.local/bin/sam`. The Dockerfile builds the binary into `/usr/bin/sam` and runs it behind `ovos-tts-server`.
 
-## Test
-No test suite exists. `build_tests.yml` only builds sdist/wheel and `pip install .`. There is no unit test command.
+A real synthesis needs a `sam` program. `docs/binary.md` lists the build requirements.
 
-## Lint/Typecheck
-None configured.
+## Test and lint
 
-## Layout
-- `ovos_tts_plugin_SAM/__init__.py` — the whole plugin: `SAMTTS` (TTS engine, shells out to the `sam` binary with pitch/speed/mouth/throat args), `SAMTTSValidator`, and `SAMTTSPluginConfig` (voice presets: SAM, elf, little robot, stuffy guy, little old lady, extra-terrestrial).
-- `setup.py` — packaging.
-- `Dockerfile` — builds the C binary and serves via `ovos-tts-server`.
-- Entry-point group: `mycroft.plugin.tts` -> `SAMTTS`; config samples under `mycroft.plugin.tts.config`.
+Unit tests, as in `.github/workflows/build-tests.yml`:
 
-## Conventions (Org hard rules)
-- Branches: work on `dev`, stable is `master`. NEVER `main`.
-- Never edit version files; gh-automations bumps semver from conventional-commit prefixes (`feat:`/`fix:`/`feat!:`).
-- New repos private by default.
-- Commit identity: JarbasAi <jarbasai@mailfence.com>.
-- Reference `OpenVoiceOS/gh-automations` reusable workflows at `@dev`.
-- No Neon / `neon-*` references.
-- No meta-commentary (no history, no dates) in code, docs, commits, or PRs — describe current state only.
-- CI is provided by `OpenVoiceOS/gh-automations`.
+```bash
+.venv/bin/pytest test --ignore=test/end2end
+```
 
-## Gotchas
-- `setup.py` version is `0.0.1` and `install_requires=['ovos-plugin-manager>=0.0.1a12']`, while `requirements.txt` pins `ovos-plugin-manager>=2.1.0,<2.2.0`. The two disagree — the runtime/CI uses the requirements pin.
-- Network + compiler side effects at construction time (git clone + `make`) make the engine non-hermetic; first run needs git, make, and a C toolchain.
-- Custom Docker/dev2master workflows are bespoke, not the standard gh-automations set.
-- License is intentionally unspecified (upstream SAM is abandonware); `setup.py` still declares `Apache-2.0`.
+`test/test_tts.py` synthesizes audio, so it builds `sam` when the host has none. The build needs network access.
+
+Intelligibility, as in `.github/workflows/tts-intelligibility.yml`. The workflow reports the score and does not fail on it.
+
+```bash
+TTS_MAX_WER=0.5 .venv/bin/pytest test/end2end/test_tts_intelligibility.py -v -s
+```
+
+Lint, as in `.github/workflows/lint.yml`:
+
+```bash
+ruff check . --exclude _gh_automations
+```
+
+Docs check:
+
+```bash
+python3 docs/check_examples.py
+```
+
+`.github/workflows/opm-check.yml` checks the plugin entry points.
+
+## Rules that the tests enforce
+
+- `__init__` does not build or look for `sam`, which waits for the first synthesis (`test/test_lazy_binary.py`).
+- The validator and `get_tts` use `is_english`, and give the same answer for a tag (`test/test_lang_predicate.py`).
+- An unsupported language raises `ValueError` (`test/test_validator.py`).
+- `get_tts` with no language synthesizes (`test/test_lang_predicate.py`).
+- The module does not import `distutils` (`test/test_imports.py`).
+
+A unit test must not run the real build. Replace `compile_and_install_software` in the test.
+
+## Release
+
+Do not edit `version.py`. A merged pull request to `dev` publishes an alpha (`.github/workflows/release_workflow.yml`).
