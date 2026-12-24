@@ -50,7 +50,7 @@ These keys go in the `ovos-tts-plugin-SAM` block:
 | `enable_cache` | `true` | Keeps the synthesized audio and uses it again. See [Python use](docs/python.md#cache). |
 | `sentence_tokenize` | unset | `true` splits an utterance into sentences and synthesizes each one. |
 
-The `sam` program cuts long input with no error. It can stop after about 120 phoneme characters, and it reads at most 255 characters of text. Set `sentence_tokenize` to `true`, so that a long answer goes to the program one sentence at a time. A single long sentence can still lose its end.
+The `sam` program cuts long input with no error. It can stop after about 120 phoneme characters, and it reads at most 255 characters of text. Set `sentence_tokenize` to `true`, so that a long answer goes to the program one sentence at a time. A single long sentence can still lose its end. See [issue #47](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/issues/47).
 
 ## Example
 

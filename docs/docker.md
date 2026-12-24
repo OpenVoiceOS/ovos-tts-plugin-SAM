@@ -50,6 +50,8 @@ The server also has routes that accept the requests of other TTS APIs, such as E
 
 The server uses the [cache](python.md#cache) of the plugin manager. A second request for one sentence with other `pitch` or `speed` values returns the first audio.
 
+The server gives the whole text of an HTTP request to the `sam` program, which cuts long input with no error. The `sentence_tokenize` key has no effect here. Send one short sentence in each request. See [issue #47](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/issues/47).
+
 ---
 
 [← Prev](python.md) · [Home](index.md)
