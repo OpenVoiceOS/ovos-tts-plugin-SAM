@@ -35,7 +35,7 @@ When no path passes the check, the plugin clones [vidarh/SAM](https://github.com
 
 - network access
 - `git`
-- `make` and a C compiler
+- `make` and `gcc`
 - the SDL 1.2 development files
 
 On Debian:

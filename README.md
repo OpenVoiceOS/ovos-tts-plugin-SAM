@@ -19,7 +19,7 @@ uv pip install --prerelease=allow ovos-tts-plugin-SAM
 
 Use `--prerelease=allow`, because the releases that behave as these pages describe are prereleases. Run the command in the environment that runs OpenVoiceOS. Then restart OpenVoiceOS.
 
-The package holds no `sam` program. When the system has none, the plugin builds it at the first synthesis. The build needs network access, `git`, `make`, a C compiler and the SDL 1.2 development files. On Debian:
+The package holds no `sam` program. When the system has none, the plugin builds it at the first synthesis. The build needs network access, `git`, `make`, `gcc` and the SDL 1.2 development files. On Debian:
 
 ```bash
 sudo apt-get install build-essential git libsdl1.2-dev
@@ -48,6 +48,9 @@ These keys go in the `ovos-tts-plugin-SAM` block:
 | `binary` | unset | The full path of the `sam` program. |
 | `lang` | the `lang` of the `tts` block, else the `lang` of the whole configuration | The language tag. It must name English. |
 | `enable_cache` | `true` | Keeps the synthesized audio and uses it again. See [Python use](docs/python.md#cache). |
+| `sentence_tokenize` | unset | `true` splits an utterance into sentences and synthesizes each one. |
+
+The `sam` program cuts long input with no error. It can stop after about 120 phoneme characters, and it reads at most 255 characters of text. Set `sentence_tokenize` to `true`, so that a long answer goes to the program one sentence at a time. A single long sentence can still lose its end.
 
 ## Example
 

@@ -21,7 +21,7 @@ PAGES = {p.name: p.read_text() for p in sorted((ROOT / "docs").glob("*.md"))}
 ALL = {"README.md": README, **PAGES}
 
 # Keys that the TTS base class of ovos-plugin-manager reads, not this repository.
-BASE_CLASS_KEYS = {"lang", "enable_cache"}
+BASE_CLASS_KEYS = {"lang", "enable_cache", "sentence_tokenize"}
 
 failures = []
 
@@ -133,5 +133,20 @@ check("docker.md port", {port}, {a or b for a, b in ports})
 default_voice = re.search(r"^ARG SAM_VOICE=(.+)$", DOCKERFILE, re.M).group(1)
 check("docker.md default voice", default_voice,
       re.search(r"The default voice is `([^`]+)`", PAGES["docker.md"]).group(1))
+
+binary = PAGES["binary.md"]
+flags = re.search(r'return "(-\w+)" in usage and "(-\w+)" in usage', MODULE).groups()
+check("binary.md usage flags", flags,
+      re.search(r"output holds `(-\w+)` and `(-\w+)`", binary).groups())
+install_path = re.search(r"expanduser\('(~/[^']+/sam)'\)", MODULE).group(1)
+check("binary.md install path", {install_path}, set(re.findall(r"~/[\w./]*sam", binary)))
+workflow = (ROOT / ".github" / "workflows" / "build-tests.yml").read_text()
+packages = set(re.search(r"system_deps: '([^']+)'", workflow).group(1).split())
+for page in ("README.md", "binary.md"):
+    check(f"{page} build packages", packages,
+          set(re.search(r"apt-get install (.+)", ALL[page]).group(1).split()))
+words = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+check("index.md preset count", words[len(VOICES)],
+      re.search(r"with (\w+) voice presets", PAGES["index.md"]).group(1))
 
 sys.exit(1 if failures else 0)
