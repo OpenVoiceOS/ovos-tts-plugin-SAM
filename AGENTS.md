@@ -31,7 +31,7 @@ Unit tests, as in `.github/workflows/build-tests.yml`:
 .venv/bin/pytest test --ignore=test/end2end
 ```
 
-`test/test_tts.py` synthesizes audio, so it builds `sam` when the host has none. The build needs network access.
+`test/test_tts.py` synthesizes audio, so it builds `sam` when the host has none. The build needs network access. In any other unit test, do not run the real build. Replace `compile_and_install_software`, as `test/test_imports.py` does.
 
 Intelligibility, as in `.github/workflows/tts-intelligibility.yml`. The workflow reports the score and does not fail on it.
 
@@ -61,8 +61,6 @@ python3 docs/check_examples.py
 - `get_tts` with no language synthesizes (`test/test_lang_predicate.py`).
 - The module does not import `distutils` (`test/test_imports.py`).
 
-A unit test must not run the real build. Replace `compile_and_install_software` in the test.
-
 ## Release
 
-Do not edit `version.py`. A merged pull request to `dev` publishes an alpha (`.github/workflows/release_workflow.yml`).
+Do not edit `version.py`. A pull request that is merged to `dev` publishes an alpha (`.github/workflows/release_workflow.yml`). A merge that changes only documentation makes no alpha. Documentation is a Markdown file in the root, or a Markdown page or image in `docs/`. `CHANGELOG.md` is not documentation. A pull request of `allcontributors[bot]` or `pre-commit-ci[bot]` makes no alpha.

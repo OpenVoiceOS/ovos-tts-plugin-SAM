@@ -78,7 +78,7 @@ print(phonemes)  # None
 
 Don't Ask Software, which became SoftVoice, Inc., published SAM in 1982. [vidarh/SAM](https://github.com/vidarh/SAM) is the C version that this plugin runs.
 
-The [original manual](http://www.retrobits.net/atari/sam.shtml) and the [manual of the equivalent Apple II program](http://www.apple-iigs.info/newdoc/sam.pdf) describe the speech software.
+The [original manual (archived copy)](https://web.archive.org/web/20161105151938/http://www.retrobits.net/atari/sam.shtml) and the [manual of the equivalent Apple II program](http://www.apple-iigs.info/newdoc/sam.pdf) describe the speech software.
 
 ## License
 

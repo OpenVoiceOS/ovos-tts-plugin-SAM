@@ -30,7 +30,7 @@ docker build --build-arg SAM_VOICE="stuffy guy" -t ovos-tts-plugin-sam .
 
 ## Docker Compose
 
-`docker-compose.yml` names the `latest` tag, which the image workflow publishes from the `master` branch. To run the `dev` image, change the tag in that file to `dev`. Then run:
+`docker-compose.yml` names the `latest` tag, and the registry holds no image with that tag. Change the tag in that file to `dev`, or replace the `image` line with `build: .`. Then run:
 
 ```bash
 docker compose up

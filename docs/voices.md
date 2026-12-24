@@ -20,7 +20,7 @@ This page lists the voice presets and tells you how to select one. A preset is a
 | `little old lady` | 32 | 82 | 145 | 145 | female |
 | `extra-terrestrial` | 64 | 100 | 200 | 150 | neutral |
 
-The values are those that the [original manual](http://www.retrobits.net/atari/sam.shtml) lists as typical.
+The values are those that the README of [vidarh/SAM](https://github.com/vidarh/SAM) lists as typical.
 
 The plugin compares the voice name without regard to letter case. A name that is not in the table gives the values of `SAM`, with no error.
 

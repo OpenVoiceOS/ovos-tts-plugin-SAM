@@ -38,6 +38,8 @@ get_tts(self, sentence, wav_file, lang=None, voice=None, pitch=None, speed=None,
 - `voice` is a [preset name](voices.md#presets).
 - `pitch`, `speed`, `mouth` and `throat` are [your own values](voices.md#your-own-values).
 
+`get_tts` does not split `sentence`. The `sam` program reads at most 255 characters of it, and it can stop earlier in a long sentence, with no error. Give it short sentences.
+
 The call returns `(wav_file, None)`. The plugin makes no phonemes, so a device gets no mouth movements from this voice.
 
 The call does not check the exit status of `sam`. Check that the file exists when you need to know that the synthesis worked.
