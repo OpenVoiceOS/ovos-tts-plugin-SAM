@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.6a2](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/tree/0.1.6a2) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/compare/0.1.6a1...0.1.6a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#48](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/pull/48) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.6a1](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/tree/0.1.6a1) (2026-12-22)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-tts-plugin-SAM/compare/0.1.5a1...0.1.6a1)
